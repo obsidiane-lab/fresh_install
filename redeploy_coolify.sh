@@ -97,7 +97,7 @@ apply_sf_envs() {
 deploy_app() {
   log "Déploiement version $APP_VERSION"
   response_code=$(curl -s --max-time $TIMEOUT -w "%{http_code}" -o "$TMP_OUT" \
-    "${AUTH_HEADER[@]}" -X GET "$API_URL/deploy?uuid=$APP_UUID&force=true")
+    "${AUTH_HEADER[@]}" -X POST "$API_URL/deploy?uuid=$APP_UUID&force=true")
   if [[ "$response_code" =~ ^2 ]]; then
     cat "$TMP_OUT" | jq .
     log "🎉 Déploiement terminé"
